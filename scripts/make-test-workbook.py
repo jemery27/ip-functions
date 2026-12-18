@@ -84,11 +84,13 @@ CHECKS = [
 
 def pass_formula(row: int) -> str:
     c, d = f"C{row}", f"D{row}"
-    # Compare what the cells show (VALUETOTEXT turns an error into its text, e.g. "#VALUE!").
-    # ERROR.TYPE wasn't reliable for errors returned by add-in functions.
+    # Desktop Excel: VALUETOTEXT turns an add-in error into its text ("#VALUE!"), so compare exactly.
+    # Excel on the web: VALUETOTEXT passes add-in errors through and ERROR.TYPE reports 17 for all of
+    # them, so fall back to "it's an error, and it's #N/A exactly when #N/A was expected".
     return (
         f'=IF({d}="(online)",IF(ISERROR({c}),"FAIL","PASS"),'
-        f'IF(EXACT(_xlfn.VALUETOTEXT({c}),_xlfn.VALUETOTEXT({d})),"PASS","FAIL"))'
+        f'IFERROR(IF(EXACT(_xlfn.VALUETOTEXT({c}),{d}),"PASS","FAIL"),'
+        f'IF(AND(ISERROR({c}),LEFT({d},1)="#",ISNA({c})=({d}="#N/A")),"PASS","FAIL")))'
     )
 
 
