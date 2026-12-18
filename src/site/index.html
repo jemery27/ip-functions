@@ -35,7 +35,18 @@
     <li>Close and reopen Excel.</li>
     <li>Go to <b>Home → Add-ins → More Add-ins</b>, click <b>Developer Add-ins</b>, choose <b>IP Functions</b> and click <b>Add</b>.</li>
   </ol>
-  <p>To uninstall, remove it from <b>More Add-ins</b> and delete the <code>Documents\IP Functions</code> folder.</p>
+  <h3>Uninstall from Excel for Windows</h3>
+  <p>Add-ins installed this way can't be removed from the <b>More Add-ins</b> dialog. Instead:</p>
+  <ol>
+    <li>Close all Excel windows.</li>
+    <li>In PowerShell, paste this one line. It removes the registry entry, deletes the
+      <code>Documents\IP Functions</code> folder and clears Office's add-in cache (other add-ins simply reload):
+      <pre><code>Remove-ItemProperty 'HKCU:\Software\Microsoft\Office\16.0\WEF\Developer' -Name 'ca968be6-628b-4f14-ba3c-3e614effa9bd' -ErrorAction SilentlyContinue; Remove-Item "$env:USERPROFILE\Documents\IP Functions" -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item "$env:LOCALAPPDATA\Microsoft\Office\16.0\Wef" -Recurse -Force -ErrorAction SilentlyContinue</code></pre>
+    </li>
+    <li>Open Excel. IP Functions is gone from the ribbon and the add-in list; existing <code>=IP.*</code>
+      formulas show <code>#NAME?</code>.</li>
+  </ol>
+  <p>In Excel on the web, go to <b>Home → Add-ins → More Add-ins → My Add-ins</b>, click <b>…</b> on IP Functions and choose <b>Remove</b>.</p>
 
   <h2>Install for a whole organization</h2>
   <p>A Microsoft 365 admin can deploy it to chosen users or everyone: in the Microsoft 365 admin center go to
