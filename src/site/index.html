@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IP Functions for Excel</title>
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <nav><a href="index.html">Install</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/jemery27/ip-functions">Source on GitHub</a></nav>
+  <h1>IP Functions for Excel</h1>
+  <p class="updated">Free Excel add-in by Jason Emery</p>
+
+  <p>IPv4 subnet formulas such as <code>=IP.NETWORK("10.1.2.3/24")</code>, <code>=IP.ISIN(A2,"10.0.0.0/8")</code>
+  and <code>=IP.LOOKUP(A2, subnets, names)</code>, plus an <b>IP Functions</b> group on the Data tab with tools to
+  sort and fill IP addresses. Works in Excel for Windows, Mac and the web (Microsoft 365).</p>
+
+  <p><a class="button" href="manifest.xml" download="ip-functions-manifest.xml">Download the add-in manifest</a></p>
+  <p>The manifest is a small file that tells Excel where to load the add-in from. Updates reach you
+  automatically; you only install once.</p>
+
+  <h2>Install in Excel on the web</h2>
+  <ol>
+    <li>Download the manifest above.</li>
+    <li>Open any workbook in Excel on the web.</li>
+    <li>Go to <b>Home → Add-ins → More Add-ins → My Add-ins → Upload My Add-in</b> and choose the downloaded file.</li>
+  </ol>
+
+  <h2>Install in Excel for Windows</h2>
+  <ol>
+    <li>Open PowerShell (no admin rights needed) and paste this one line. It saves the manifest to
+      <code>Documents\IP Functions</code> and tells Excel where to find it:
+      <pre><code>$p = "$env:USERPROFILE\Documents\IP Functions\manifest.xml"; $k = 'HKCU:\Software\Microsoft\Office\16.0\WEF\Developer'; New-Item -ItemType Directory -Force (Split-Path $p) | Out-Null; Invoke-WebRequest 'https://jemery27.github.io/ip-functions/manifest.xml' -OutFile $p; if (-not (Test-Path $k)) { New-Item $k | Out-Null }; Set-ItemProperty $k -Name 'ca968be6-628b-4f14-ba3c-3e614effa9bd' -Value $p</code></pre>
+    </li>
+    <li>Close and reopen Excel.</li>
+    <li>Go to <b>Home → Add-ins → More Add-ins</b>, click <b>Developer Add-ins</b>, choose <b>IP Functions</b> and click <b>Add</b>.</li>
+  </ol>
+  <p>To uninstall, remove it from <b>More Add-ins</b> and delete the <code>Documents\IP Functions</code> folder.</p>
+
+  <h2>Install for a whole organization</h2>
+  <p>A Microsoft 365 admin can deploy it to chosen users or everyone: in the Microsoft 365 admin center go to
+  <b>Settings → Integrated apps → Upload custom apps</b>, choose <i>Office Add-in</i>, and provide the manifest
+  link <code>https://jemery27.github.io/ip-functions/manifest.xml</code>. It then appears in Excel for those
+  users automatically (allow up to 24 hours).</p>
+
+  <h2>Getting started</h2>
+  <ul>
+    <li>Type <code>=IP.</code> in a cell to see every function, or click <b>IP Help</b> on the Data tab for the full list.</li>
+    <li>Subnets are written as <code>10.1.2.0/24</code> or <code>10.1.2.0/255.255.255.0</code>.</li>
+    <li>If formulas show <code>#NAME?</code>, open the add-in once from <b>Home → Add-ins</b>, then re-enter them.</li>
+  </ul>
+  <p>Problems or ideas: see the <a href="support.html">support page</a>.</p>
+</body>
+</html>
