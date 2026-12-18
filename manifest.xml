@@ -8,7 +8,7 @@
   <ProviderName>Contoso</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="IP Functions" />
-  <Description DefaultValue="Write your own Excel functions in TypeScript." />
+  <Description DefaultValue="IPv4 subnet formulas (=IP.NETWORK, =IP.ISIN, =IP.LOOKUP and more) plus tools to sort and fill IP addresses." />
   <IconUrl DefaultValue="https://localhost:3000/assets/icon-32.png"/>
   <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icon-64.png"/>
   <SupportUrl DefaultValue="https://www.contoso.com/help"/>
@@ -55,24 +55,113 @@
           </GetStarted>
           <FunctionFile resid="Taskpane.Url"/>
           <ExtensionPoint xsi:type="PrimaryCommandSurface">
-            <OfficeTab id="TabHome">
-              <Group id="CommandsGroup">
-                <Label resid="CommandsGroup.Label" />
+            <OfficeTab id="TabData">
+              <Group id="IpFunctionsGroup">
+                <Label resid="IpFunctionsGroup.Label" />
                 <Icon>
                   <bt:Image size="16" resid="Icon.16x16" />
                   <bt:Image size="32" resid="Icon.32x32" />
                   <bt:Image size="80" resid="Icon.80x80" />
                 </Icon>
-                <Control xsi:type="Button" id="TaskpaneButton">
-                  <Label resid="TaskpaneButton.Label" />
+                <Control xsi:type="Button" id="IpSort">
+                  <Label resid="IpSort.Label" />
                   <Supertip>
-                    <Title resid="TaskpaneButton.Label" />
-                    <Description resid="TaskpaneButton.Tooltip" />
+                    <Title resid="IpSort.Label" />
+                    <Description resid="IpSort.Tip" />
                   </Supertip>
                   <Icon>
-                    <bt:Image size="16" resid="Icon.16x16" />
-                    <bt:Image size="32" resid="Icon.32x32" />
-                    <bt:Image size="80" resid="Icon.80x80" />
+                    <bt:Image size="16" resid="Icon.sort.16" />
+                    <bt:Image size="32" resid="Icon.sort.32" />
+                    <bt:Image size="80" resid="Icon.sort.80" />
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>ipSort</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Menu" id="IpFillMenu">
+                  <Label resid="IpFillMenu.Label" />
+                  <Supertip>
+                    <Title resid="IpFillMenu.Label" />
+                    <Description resid="IpFillMenu.Tip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.fill.16" />
+                    <bt:Image size="32" resid="Icon.fill.32" />
+                    <bt:Image size="80" resid="Icon.fill.80" />
+                  </Icon>
+                  <Items>
+                    <Item id="IpFillAddresses">
+                      <Label resid="IpFillAddresses.Label" />
+                      <Supertip>
+                        <Title resid="IpFillAddresses.Label" />
+                        <Description resid="IpFillAddresses.Tip" />
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Icon.fill.16" />
+                        <bt:Image size="32" resid="Icon.fill.32" />
+                        <bt:Image size="80" resid="Icon.fill.80" />
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>ipFillAddresses</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="IpFillSubnets">
+                      <Label resid="IpFillSubnets.Label" />
+                      <Supertip>
+                        <Title resid="IpFillSubnets.Label" />
+                        <Description resid="IpFillSubnets.Tip" />
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Icon.subnets.16" />
+                        <bt:Image size="32" resid="Icon.subnets.32" />
+                        <bt:Image size="80" resid="Icon.subnets.80" />
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>ipFillSubnets</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Button" id="IpConvert">
+                  <Label resid="IpConvert.Label" />
+                  <Supertip>
+                    <Title resid="IpConvert.Label" />
+                    <Description resid="IpConvert.Tip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.convert.16" />
+                    <bt:Image size="32" resid="Icon.convert.32" />
+                    <bt:Image size="80" resid="Icon.convert.80" />
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>ipConvert</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="IpUndo">
+                  <Label resid="IpUndo.Label" />
+                  <Supertip>
+                    <Title resid="IpUndo.Label" />
+                    <Description resid="IpUndo.Tip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.undo.16" />
+                    <bt:Image size="32" resid="Icon.undo.32" />
+                    <bt:Image size="80" resid="Icon.undo.80" />
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>ipUndo</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="IpHelp">
+                  <Label resid="IpHelp.Label" />
+                  <Supertip>
+                    <Title resid="IpHelp.Label" />
+                    <Description resid="IpHelp.Tip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.help.16" />
+                    <bt:Image size="32" resid="Icon.help.32" />
+                    <bt:Image size="80" resid="Icon.help.80" />
                   </Icon>
                   <Action xsi:type="ShowTaskpane">
                     <TaskpaneId>ButtonId1</TaskpaneId>
@@ -90,22 +179,52 @@
         <bt:Image id="Icon.16x16" DefaultValue="https://localhost:3000/assets/icon-16.png"/>
         <bt:Image id="Icon.32x32" DefaultValue="https://localhost:3000/assets/icon-32.png"/>
         <bt:Image id="Icon.80x80" DefaultValue="https://localhost:3000/assets/icon-80.png"/>
+        <bt:Image id="Icon.sort.16" DefaultValue="https://localhost:3000/assets/sort-16.png"/>
+        <bt:Image id="Icon.sort.32" DefaultValue="https://localhost:3000/assets/sort-32.png"/>
+        <bt:Image id="Icon.sort.80" DefaultValue="https://localhost:3000/assets/sort-80.png"/>
+        <bt:Image id="Icon.fill.16" DefaultValue="https://localhost:3000/assets/fill-16.png"/>
+        <bt:Image id="Icon.fill.32" DefaultValue="https://localhost:3000/assets/fill-32.png"/>
+        <bt:Image id="Icon.fill.80" DefaultValue="https://localhost:3000/assets/fill-80.png"/>
+        <bt:Image id="Icon.subnets.16" DefaultValue="https://localhost:3000/assets/subnets-16.png"/>
+        <bt:Image id="Icon.subnets.32" DefaultValue="https://localhost:3000/assets/subnets-32.png"/>
+        <bt:Image id="Icon.subnets.80" DefaultValue="https://localhost:3000/assets/subnets-80.png"/>
+        <bt:Image id="Icon.convert.16" DefaultValue="https://localhost:3000/assets/convert-16.png"/>
+        <bt:Image id="Icon.convert.32" DefaultValue="https://localhost:3000/assets/convert-32.png"/>
+        <bt:Image id="Icon.convert.80" DefaultValue="https://localhost:3000/assets/convert-80.png"/>
+        <bt:Image id="Icon.undo.16" DefaultValue="https://localhost:3000/assets/undo-16.png"/>
+        <bt:Image id="Icon.undo.32" DefaultValue="https://localhost:3000/assets/undo-32.png"/>
+        <bt:Image id="Icon.undo.80" DefaultValue="https://localhost:3000/assets/undo-80.png"/>
+        <bt:Image id="Icon.help.16" DefaultValue="https://localhost:3000/assets/help-16.png"/>
+        <bt:Image id="Icon.help.32" DefaultValue="https://localhost:3000/assets/help-32.png"/>
+        <bt:Image id="Icon.help.80" DefaultValue="https://localhost:3000/assets/help-80.png"/>
       </bt:Images>
       <bt:Urls>
         <bt:Url id="Functions.Script.Url" DefaultValue="https://localhost:3000/functions.js" />
         <bt:Url id="Functions.Metadata.Url" DefaultValue="https://localhost:3000/functions.json" />
-        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://go.microsoft.com/fwlink/?LinkId=276812" />
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://localhost:3000/taskpane.html" />
         <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3000/taskpane.html"/>
       </bt:Urls>
       <bt:ShortStrings>
         <bt:String id="Functions.Namespace" DefaultValue="IP" />
-        <bt:String id="GetStarted.Title" DefaultValue="Get started with your sample add-in!" />
-        <bt:String id="CommandsGroup.Label" DefaultValue="Commands Group" />
-        <bt:String id="TaskpaneButton.Label" DefaultValue="Show Task Pane" />
+        <bt:String id="GetStarted.Title" DefaultValue="IP Functions is ready" />
+        <bt:String id="IpFunctionsGroup.Label" DefaultValue="IP Functions" />
+        <bt:String id="IpSort.Label" DefaultValue="IP Sort" />
+        <bt:String id="IpFillMenu.Label" DefaultValue="IP Fill" />
+        <bt:String id="IpFillAddresses.Label" DefaultValue="IP Addresses" />
+        <bt:String id="IpFillSubnets.Label" DefaultValue="Subnets" />
+        <bt:String id="IpConvert.Label" DefaultValue="Convert" />
+        <bt:String id="IpUndo.Label" DefaultValue="Undo IP" />
+        <bt:String id="IpHelp.Label" DefaultValue="IP Help" />
       </bt:ShortStrings>
       <bt:LongStrings>
-        <bt:String id="GetStarted.Description" DefaultValue="Your sample add-in loaded successfully. Go to the HOME tab and click the 'Show Task Pane' button to get started." />
-        <bt:String id="TaskpaneButton.Tooltip" DefaultValue="Click to Show a Task Pane" />
+        <bt:String id="GetStarted.Description" DefaultValue="Type =IP. in a cell for the IP formulas, or use the IP Functions group on the Data tab." />
+        <bt:String id="IpSort.Tip" DefaultValue="Sort the selected rows by the IP address in their first column. A header row stays on top; masks are kept." />
+        <bt:String id="IpFillMenu.Tip" DefaultValue="Fill a range with consecutive IP addresses or subnets." />
+        <bt:String id="IpFillAddresses.Tip" DefaultValue="Select a range with an IP address in the top cell to fill it with consecutive addresses. Select only a cell like 10.0.0.0/24 to fill its whole subnet down (up to 65,536 rows)." />
+        <bt:String id="IpFillSubnets.Tip" DefaultValue="Select a range with a subnet such as 10.0.0.0/24 in the first cell to fill it with consecutive subnets of the same size." />
+        <bt:String id="IpConvert.Tip" DefaultValue="Replace the formulas in the selection with their values, stored as text." />
+        <bt:String id="IpUndo.Tip" DefaultValue="Put back the cells changed by the last IP Functions tool. Excel's own Undo doesn't cover add-in changes." />
+        <bt:String id="IpHelp.Tip" DefaultValue="Open the IP Functions pane: tool help, the function list and settings." />
       </bt:LongStrings>
     </Resources>
   </VersionOverrides>

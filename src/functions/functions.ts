@@ -36,8 +36,7 @@ import {
   wildcardFromLen,
 } from "../lib/ip.ts";
 
-/** Storage key for the ipinfo.io token, set from the add-in's settings panel. */
-export const IPINFO_TOKEN_KEY = "ipinfoToken";
+import { IPINFO_TOKEN_KEY } from "../lib/settings.ts";
 
 // ---------------------------------------------------------------------------------------------
 // Helpers

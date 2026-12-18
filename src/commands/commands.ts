@@ -1,35 +1,24 @@
-/*
- * Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT license.
- * See LICENSE in the project root for license information.
- */
-
 /* global Office */
 
-Office.onReady(() => {
-  // If needed, Office.js is ready to be called.
-});
-
-/**
- * Shows a notification when the add-in command is executed.
- * @param event
+/*
+ * Connects the ribbon buttons in manifest.xml (<FunctionName>) to the actions in actions.ts.
+ * In the shared runtime this runs in the same page as the task pane and the custom functions.
  */
-function action(event: Office.AddinCommands.Event) {
-  const message: Office.NotificationMessageDetails = {
-    type: Office.MailboxEnums.ItemNotificationMessageType.InformationalMessage,
-    message: "Performed action.",
-    icon: "Icon.80x80",
-    persistent: true,
+
+import { runConvert, runFillAddresses, runFillSubnets, runSort, runUndo } from "./actions.ts";
+
+function command(action: () => Promise<void>) {
+  return async (event: Office.AddinCommands.Event) => {
+    try {
+      await action();
+    } finally {
+      event.completed(); // Office waits for this before the button can be used again
+    }
   };
-
-  // Show a notification message.
-  Office.context.mailbox.item?.notificationMessages.replaceAsync(
-    "ActionPerformanceNotification",
-    message
-  );
-
-  // Be sure to indicate when the add-in command function is complete.
-  event.completed();
 }
 
-// Register the function with Office.
-Office.actions.associate("action", action);
+Office.actions.associate("ipSort", command(runSort));
+Office.actions.associate("ipFillAddresses", command(runFillAddresses));
+Office.actions.associate("ipFillSubnets", command(runFillSubnets));
+Office.actions.associate("ipConvert", command(runConvert));
+Office.actions.associate("ipUndo", command(runUndo));

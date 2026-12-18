@@ -1,55 +1,74 @@
-<!-- Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT License. -->
-<!-- This file shows how to design a first-run page that provides a welcome screen to the user about the features of the add-in. -->
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Contoso Task Pane Add-in</title>
+    <title>IP Functions</title>
 
-    <!-- Office JavaScript API -->
+    <!-- Office JavaScript API (must load from Microsoft's CDN) -->
     <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
 
-    <!-- For more information on Fluent UI, visit https://developer.microsoft.com/fluentui#/. -->
-    <link rel="stylesheet" href="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-core/11.1.0/css/fabric.min.css"/>
-
-    <!-- Template styles -->
     <link href="taskpane.css" rel="stylesheet" type="text/css" />
 </head>
 
-<body class="ms-font-m ms-welcome ms-Fabric">
-    <header class="ms-welcome__header ms-bgColor-neutralLighter">
-        <img width="90" height="90" src="../../assets/logo-filled.png" alt="Contoso" title="Contoso" />
-        <h1 class="ms-font-su">Welcome</h1>
+<body>
+    <header>
+        <h1>IP Functions</h1>
+        <p class="subtitle">IPv4 formulas and tools for Excel</p>
     </header>
-    <section id="sideload-msg" class="ms-welcome__main">
-        <h2 class="ms-font-xl">Please <a target="_blank" href="https://learn.microsoft.com/office/dev/add-ins/testing/test-debug-office-add-ins#sideload-an-office-add-in-for-testing">sideload</a> your add-in to see app body.</h2>
-    </section>
-    <main id="app-body" class="ms-welcome__main" style="display: none;">
-        <h2 class="ms-font-xl"> Discover what Office Add-ins can do for you today! </h2>
-        <ul class="ms-List ms-welcome__features">
-            <li class="ms-ListItem">
-                <i class="ms-Icon ms-Icon--Ribbon ms-font-xl"></i>
-                <span class="ms-font-m">Achieve more with Office integration</span>
-            </li>
-            <li class="ms-ListItem">
-                <i class="ms-Icon ms-Icon--Unlock ms-font-xl"></i>
-                <span class="ms-font-m">Unlock features and functionality</span>
-            </li>
-            <li class="ms-ListItem">
-                <i class="ms-Icon ms-Icon--Design ms-font-xl"></i>
-                <span class="ms-font-m">Create and visualize like a pro</span>
-            </li>
-        </ul>
-        <p class="ms-font-l">Modify the source files, then click <b>Run</b>.</p>
-        <div role="button" id="run" class="ms-welcome__action ms-Button ms-Button--hero ms-font-xl">
-            <span class="ms-Button-label">Run</span>
-        </div>
-        <p><label id="item-subject"></label></p>
+
+    <!-- Results and errors from the buttons (ribbon or below) appear here. -->
+    <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+
+    <main id="app-body" hidden>
+        <section>
+            <h2>Tools</h2>
+            <p class="hint">Also on the <b>Data</b> tab of the ribbon. Select cells first.</p>
+            <div class="buttons">
+                <button id="btn-sort" title="Sort the selected rows by the IP address in their first column">Sort</button>
+                <button id="btn-fill" title="Fill IP addresses down from the top cell">Fill IPs</button>
+                <button id="btn-fill-subnets" title="Fill subnets of the same size down (or across) from the first cell">Fill Subnets</button>
+                <button id="btn-convert" title="Replace formulas with their values, as text">Convert</button>
+                <button id="btn-undo" title="Put back the cells the last IP Functions action changed">Undo</button>
+            </div>
+            <details>
+                <summary>How the tools work</summary>
+                <dl>
+                    <dt>Sort</dt>
+                    <dd>Sorts the selected rows by the address in the first column (then by mask). A header row stays on top; invalid entries go last. Refuses selections with formulas: use Convert first, or <code>=IP.SORT()</code>.</dd>
+                    <dt>Fill IPs</dt>
+                    <dd>Select a cell such as <code>10.0.0.0/24</code> to fill to the end of its subnet (up to 65,536 rows; the cells below must be empty), or select a range to fill just those cells. Several columns fill side by side.</dd>
+                    <dt>Fill Subnets</dt>
+                    <dd>Select a starting subnet such as <code>10.0.0.0/24</code> and the cells below it (or to its right): each cell gets the next subnet of the same size.</dd>
+                    <dt>Convert</dt>
+                    <dd>Replaces formulas in the selection with what they show, stored as text.</dd>
+                    <dt>Undo</dt>
+                    <dd>Excel's own Undo doesn't cover add-in changes. This puts back the cells changed by the last tool above.</dd>
+                </dl>
+            </details>
+        </section>
+
+        <section>
+            <h2>Settings</h2>
+            <label for="ipinfo-token">ipinfo.io token</label>
+            <p class="hint">Used by <code>IP.INFO</code> and <code>IP.MYIP</code>. Optional: without one, ipinfo.io allows a limited number of free lookups. Saved on this computer only, not in the workbook.</p>
+            <div class="row">
+                <input id="ipinfo-token" type="password" autocomplete="off" spellcheck="false" placeholder="Not set" />
+                <button id="btn-save-token">Save</button>
+                <button id="btn-clear-token" class="secondary">Clear</button>
+            </div>
+        </section>
+
+        <section>
+            <h2>Functions</h2>
+            <p class="hint">Type <code>=IP.</code> in a cell to see them all.</p>
+            <input id="function-filter" type="search" placeholder="Filter functions" aria-label="Filter functions" />
+            <div id="function-list">Loading…</div>
+        </section>
     </main>
+
+    <p id="sideload-msg">Open this add-in from Excel to use it.</p>
 </body>
 
 </html>
