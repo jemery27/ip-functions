@@ -7,7 +7,7 @@ const HtmlWebpackPlugin = require("html-webpack-plugin");
 const path = require("path");
 
 const urlDev = "https://localhost:3000/";
-const urlProd = "https://www.contoso.com/"; // CHANGE THIS TO YOUR PRODUCTION DEPLOYMENT LOCATION
+const urlProd = "https://jemery27.github.io/ip-functions/"; // GitHub Pages
 
 /* global require, module, process, __dirname */
 
@@ -72,13 +72,19 @@ module.exports = async (env, options) => {
             to: "assets/[name][ext][query]",
           },
           {
+            // Privacy, support and terms pages for AppSource.
+            from: "src/site/*",
+            to: "[name][ext]",
+          },
+          {
             from: "manifest*.xml",
             to: "[name]" + "[ext]",
             transform(content) {
               if (dev) {
                 return content;
               } else {
-                return content.toString().replace(urlDev, urlProd);
+                // Replace every dev URL, not just the first one.
+                return content.toString().split(urlDev).join(urlProd);
               }
             },
           },

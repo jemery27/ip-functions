@@ -1,0 +1,14 @@
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  max-width: 46rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.55;
+  color: #222;
+}
+h1 { font-size: 1.6rem; margin-bottom: 0.2rem; }
+h2 { font-size: 1.15rem; margin-top: 1.8rem; }
+.updated { color: #666; margin-top: 0; }
+nav { margin-bottom: 1.5rem; font-size: 0.95rem; }
+nav a { margin-right: 1rem; }
+code { background: #f2f2f2; padding: 0 0.25rem; border-radius: 3px; }

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IP Functions – Privacy policy</title>
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  <h1>Privacy policy</h1>
+  <p class="updated">IP Functions for Excel · Last updated December 17, 2026</p>
+
+  <p>IP Functions is an Excel add-in published by Jason Emery. This page explains what data the add-in
+  handles. In short: it does not collect, store or share your data, except when you use the two online
+  lookup functions described below.</p>
+
+  <h2>Data in your workbooks</h2>
+  <p>All formulas and tools except <code>IP.INFO</code> and <code>IP.MYIP</code> run entirely inside Excel
+  on your device. Cell contents are never sent to the publisher or to anyone else.</p>
+
+  <h2>Online lookups (IP.INFO and IP.MYIP)</h2>
+  <p>When you use <code>IP.INFO</code>, the IP address you pass to it is sent to
+  <a href="https://ipinfo.io">ipinfo.io</a> to look up details such as location and network owner.
+  <code>IP.MYIP</code> asks ipinfo.io for your own public IP address, which ipinfo.io sees as part of the
+  request. These requests go directly from Excel to ipinfo.io; the publisher does not receive them.
+  ipinfo.io's handling of this data is covered by its own
+  <a href="https://ipinfo.io/privacy-policy">privacy policy</a>. If you don't use these two functions, no
+  data is sent.</p>
+
+  <h2>ipinfo token</h2>
+  <p>If you enter an ipinfo.io access token in the add-in's side panel, it is stored only on your device,
+  in the add-in's local storage. It is not saved in your workbooks and is sent only to ipinfo.io, with
+  your lookups. You can remove it at any time with the Clear button.</p>
+
+  <h2>Analytics and cookies</h2>
+  <p>The add-in uses no analytics, tracking or advertising, and sets no cookies. Its files are served
+  from GitHub Pages, which may keep standard web server logs (such as IP addresses) under
+  <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.
+  Excel also loads Microsoft's Office JavaScript library from Microsoft's servers.</p>
+
+  <h2>Changes and contact</h2>
+  <p>If this policy changes, the date above is updated. Questions can be raised on the
+  <a href="support.html">support page</a>.</p>
+</body>
+</html>

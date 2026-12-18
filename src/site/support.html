@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IP Functions – Support</title>
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  <h1>Support</h1>
+  <p class="updated">IP Functions for Excel · by Jason Emery</p>
+
+  <p>IP Functions adds IPv4 subnet formulas to Excel (such as <code>=IP.NETWORK</code>, <code>=IP.ISIN</code>
+  and <code>=IP.LOOKUP</code>) and an <b>IP Functions</b> group on the Data tab with tools to sort and fill
+  IP addresses.</p>
+
+  <h2>Getting help</h2>
+  <p>Report a problem or ask a question by opening an issue at
+  <a href="https://github.com/jemery27/ip-functions/issues">github.com/jemery27/ip-functions/issues</a>.
+  Please include your Excel version (desktop, web or Mac), the formula or tool you used, the input, and
+  what you expected to see.</p>
+
+  <h2>Using the add-in</h2>
+  <ul>
+    <li><b>Function list:</b> click <b>IP Help</b> on the Data tab. The side panel lists every
+      <code>IP.*</code> function with a short description and a search box. Excel's Insert Function
+      dialog (fx) shows the same descriptions for each argument.</li>
+    <li><b>Masks:</b> subnet functions need an address with a mask, written as <code>10.1.2.0/24</code> or
+      <code>10.1.2.0/255.255.255.0</code>.</li>
+    <li><b>Errors:</b> invalid input returns <code>#VALUE!</code>, a result outside the IPv4 range returns
+      <code>#NUM!</code>, and "not found" returns <code>#N/A</code>. Hover over the error to see why.</li>
+    <li><b>Tools:</b> IP Sort, IP Fill (addresses or subnets), Convert to values and Undo work on the
+      selected cells. Undo reverses the last IP Functions tool only.</li>
+  </ul>
+
+  <h2>Common problems</h2>
+  <ul>
+    <li><b><code>#NAME?</code> in every formula:</b> the add-in isn't loaded in this workbook yet. Open it
+      from Home → Add-ins, then re-enter the formulas (select them, Ctrl+H, replace <code>=</code> with
+      <code>=</code>).</li>
+    <li><b><code>IP.INFO</code> or <code>IP.MYIP</code> returns <code>#N/A</code>:</b> ipinfo.io couldn't
+      be reached (no internet, or blocked by a proxy) or the free request limit was hit. Adding your own
+      ipinfo token in the side panel raises the limit.</li>
+  </ul>
+
+  <p><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a></p>
+</body>
+</html>
