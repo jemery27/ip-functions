@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IP Functions for Google Sheets</title>
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <nav><a href="sheets.html">Google Sheets</a><a href="sheets-privacy.html">Privacy</a><a href="sheets-terms.html">Terms</a><a href="index.html">Excel version</a></nav>
+  <h1>ip-functions for Google Sheets</h1>
+  <p class="updated">by Jason Emery</p>
+
+  <p>ip-functions adds IPv4 subnet formulas to Google Sheets, such as <code>=IPNETWORK("10.1.2.3/24")</code>,
+  <code>=IPISIN(A2,"10.0.0.0/8")</code> and <code>=IPFILL("10.1.2.0/28")</code>, and an <b>ip-functions</b>
+  menu (under Extensions) with tools to sort IP addresses, fill subnet or address sequences, lowercase text and convert formulas
+  to values.</p>
+
+  <h2>Install</h2>
+  <p>Install ip-functions from the Google Workspace Marketplace link you were given, or in Google Sheets from
+  Extensions → Add-ons → Get add-ons. Once installed, the formulas work in every spreadsheet you open, and
+  the tools are under Extensions → ip-functions.</p>
+
+  <h2>Functions</h2>
+  <p>Subnets are written as <code>10.1.2.0/24</code>. Invalid input returns <code>#ERROR!</code>; hover over
+  the cell to see why. Every function also accepts a range and returns one result per cell.</p>
+  <ul>
+    <li><code>IPNETWORK</code>, <code>IPBROADCAST</code>, <code>IPNEXTNET</code>, <code>IPHOSTS</code>,
+      <code>IPISIN</code>: subnet math.</li>
+    <li><code>IPMASK</code>, <code>IPMASKWILD</code>, <code>IPMASKLEN</code>: masks.</li>
+    <li><code>IPADDR</code>, <code>IPOCTET</code>, <code>IPADD</code>, <code>IPVALID</code>,
+      <code>IPFILL</code>: addresses.</li>
+    <li><code>IPDD2DEC</code>, <code>IPDEC2DD</code>, <code>IPDD2BIN</code>, <code>IPBIN2DD</code>,
+      <code>IPDD2HEX</code>: conversions.</li>
+  </ul>
+
+  <h2>Getting help</h2>
+  <p>Report a problem or ask a question at
+  <a href="https://github.com/jemery27/ip-functions/issues">github.com/jemery27/ip-functions/issues</a>
+  or by email to <a href="mailto:jemery27@gmail.com">jemery27@gmail.com</a>. Please include the formula or
+  tool you used, the input, and what you expected to see.</p>
+
+  <p><a href="sheets-privacy.html">Privacy policy</a> · <a href="sheets-terms.html">Terms of use</a></p>
+</body>
+</html>
