@@ -8,22 +8,48 @@
 </head>
 <body>
   <nav><a href="sheets.html">Google Sheets</a><a href="sheets-privacy.html">Privacy</a><a href="sheets-terms.html">Terms</a><a href="index.html">Excel version</a></nav>
-  <h1>ip-functions for Google Sheets</h1>
+  <h1>ip-functions for Google Sheets&trade;</h1>
   <p class="updated">by Jason Emery</p>
 
   <p>ip-functions adds IPv4 subnet formulas to Google Sheets, such as <code>=IPNETWORK("10.1.2.3/24")</code>,
   <code>=IPISIN(A2,"10.0.0.0/8")</code> and <code>=IPFILL("10.1.2.0/28")</code>, and an <b>ip-functions</b>
-  menu (under Extensions) with tools to sort IP addresses, fill subnet or address sequences, lowercase text and convert formulas
-  to values.</p>
+  menu under <b>Extensions</b> with tools that fill subnet and address lists, sort IP addresses, lowercase text and turn
+  formulas into values.</p>
+
+  <h2>What your sheet needs</h2>
+  <ul>
+    <li>Write addresses as <code>10.1.2.3</code> and subnets as <code>10.1.2.0/24</code> (address, slash, mask length 0 to 32).</li>
+    <li>Subnet Fill and IP Fill need a subnet <b>with</b> a <code>/mask</code> in the first selected cell. If that cell is
+      empty, the tool puts an example there for you to change.</li>
+    <li>IP Sort needs the addresses in the <b>first column</b> of the selection.</li>
+    <li>Nothing else: there are no special headers, tabs or layouts.</li>
+  </ul>
+
+  <h2>Get started in one step</h2>
+  <ol>
+    <li>Choose <b>Extensions &gt; ip-functions &gt; Insert example sheet</b>. A new tab named
+      <b>ip-functions examples</b> shows every formula working, plus cells set up for trying each menu tool, with the steps
+      written in the sheet.</li>
+  </ol>
 
   <h2>Install</h2>
-  <p>Install ip-functions from the Google Workspace Marketplace link you were given, or in Google Sheets from
-  Extensions → Add-ons → Get add-ons. Once installed, the formulas work in every spreadsheet you open, and
-  the tools are under Extensions → ip-functions.</p>
+  <ol>
+    <li>Open the Google Workspace Marketplace&trade; link you were given and click <b>Install</b>, or in Google Sheets choose
+      <b>Extensions &gt; Add-ons &gt; Get add-ons</b> and search for ip-functions.</li>
+    <li>Review the single permission (<i>view and manage spreadsheets that this application has been installed in</i>) and
+      click <b>Allow</b>.</li>
+    <li>Open or reload a spreadsheet. The formulas now work in it, and the tools are under <b>Extensions &gt; ip-functions</b>.</li>
+  </ol>
 
-  <h2>Functions</h2>
-  <p>Subnets are written as <code>10.1.2.0/24</code>. Invalid input returns <code>#ERROR!</code>; hover over
-  the cell to see why. Every function also accepts a range and returns one result per cell.</p>
+  <h2>Use the formulas</h2>
+  <ol>
+    <li>Type a subnet in a cell, for example <code>10.1.2.0/24</code> in <b>A2</b>.</li>
+    <li>In another cell type a formula that refers to it, for example <code>=IPBROADCAST(A2)</code>. The result is
+      <code>10.1.2.255</code>.</li>
+    <li>To work on a whole column, give a range: <code>=IPNETWORK(A2:A100)</code> returns one result per row.</li>
+    <li>If a cell shows <code>#ERROR!</code>, point at it to read why (usually a typing mistake or a missing <code>/mask</code>).</li>
+  </ol>
+  <p>Functions:</p>
   <ul>
     <li><code>IPNETWORK</code>, <code>IPBROADCAST</code>, <code>IPNEXTNET</code>, <code>IPHOSTS</code>,
       <code>IPISIN</code>: subnet math.</li>
@@ -33,6 +59,36 @@
     <li><code>IPDD2DEC</code>, <code>IPDEC2DD</code>, <code>IPDD2BIN</code>, <code>IPBIN2DD</code>,
       <code>IPDD2HEX</code>: conversions.</li>
   </ul>
+  <p>As you type a function name, Google Sheets shows a description of each argument.</p>
+
+  <h2>Subnet Fill: a list of consecutive subnets</h2>
+  <ol>
+    <li>Click an empty cell and choose <b>Extensions &gt; ip-functions &gt; Subnet Fill</b>. An example subnet,
+      <code>10.0.0.0/24</code>, appears in the cell with a note, and that cell and the 7 below it are selected.</li>
+    <li>Change the example to your first subnet, for example <code>192.168.10.0/24</code>.</li>
+    <li>Select the cell and as many cells below it as you want subnets (or keep the selection).</li>
+    <li>Choose <b>Subnet Fill</b> again. The cells fill with <code>192.168.10.0/24</code>, <code>192.168.11.0/24</code>,
+      and so on. Select across a row instead to fill to the right.</li>
+  </ol>
+
+  <h2>IP Fill: every address in a subnet</h2>
+  <ol>
+    <li>Click an empty cell and choose <b>Extensions &gt; ip-functions &gt; IP Fill (list addresses below)</b>. An
+      example subnet, <code>10.0.0.0/29</code>, appears in the cell with a note.</li>
+    <li>Change it to your subnet, for example <code>192.168.1.0/28</code>.</li>
+    <li>With only that cell selected, choose <b>IP Fill</b> again. The addresses are listed in the cells below it.
+      The cells below must be empty; if they are not, IP Fill selects them and changes nothing.</li>
+  </ol>
+
+  <h2>IP Sort, To Lower and Remove Formulas</h2>
+  <ul>
+    <li><b>IP Sort</b>: select the rows to sort, with IP addresses or subnets in the first column, and choose
+      <b>Extensions &gt; ip-functions &gt; IP Sort</b>. Rows are sorted numerically (10.0.0.9 before 10.0.0.10) and move
+      together; empty rows go to the end.</li>
+    <li><b>To Lower</b>: select cells and choose <b>To Lower</b> to lowercase their text. Numbers and formulas are left alone.</li>
+    <li><b>Remove Formulas</b>: select cells and choose <b>Remove Formulas</b> to replace formulas with their current values.</li>
+  </ul>
+  <p>Messages from the tools appear in a note at the bottom right of the sheet.</p>
 
   <h2>Getting help</h2>
   <p>Report a problem or ask a question at
@@ -41,5 +97,7 @@
   tool you used, the input, and what you expected to see.</p>
 
   <p><a href="sheets-privacy.html">Privacy policy</a> · <a href="sheets-terms.html">Terms of use</a></p>
+  <p class="updated">Google Sheets, Google Workspace and Google Workspace Marketplace are trademarks of Google LLC.
+  ip-functions is not made or endorsed by Google.</p>
 </body>
 </html>
