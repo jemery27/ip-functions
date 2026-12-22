@@ -7,6 +7,8 @@ IPv4 subnet formulas and tools for Excel, as an Office Add-in. Works in Excel fo
 
 **Install:** see **https://jemery27.github.io/ip-functions/** for one-click instructions (Excel on the web, Excel for Windows, or organization-wide via the Microsoft 365 admin center). The add-in is served from GitHub Pages, so updates reach everyone automatically.
 
+**Using Google Sheets?** Install [ip-functions for Google Sheets](https://workspace.google.com/marketplace/app/ipfunctions/367195827367) from the Google Workspace Marketplace. Its source is in [jemery27/ip-functions-sheets](https://github.com/jemery27/ip-functions-sheets).
+
 ## Functions
 
 Subnets are written as `10.1.2.0/24` or `10.1.2.0/255.255.255.0`. Bad input returns `#VALUE!`, a result outside the IPv4 range returns `#NUM!`, and "not found" returns `#N/A`.
